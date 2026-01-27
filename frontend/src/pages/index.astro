@@ -11,9 +11,28 @@ import CallToAction from '~/components/widgets/CallToAction.astro';
 import Content from '~/components/widgets/Content.astro';
 
 const metadata = {
-  title: 'MarketMindAI - Discover & Compare the Best AI Tools & Business Solutions',
-  description: 'Your ultimate directory for discovering, comparing, and reviewing AI tools and business solutions. Find the perfect tools with expert insights, user reviews, and side-by-side comparisons.',
+  title: 'MarketMindAI - Best AI Tools Directory 2025 | Compare AI Platforms & Business Solutions',
+  description: 'Discover the best AI platforms 2025. Compare AI marketing platforms, SaaS tools, and business solutions. Expert reviews, pricing comparison, and AI marketplace for top productivity tools. Find AI tools for your business today.',
   ignoreTitleTemplate: true,
+  openGraph: {
+    title: 'MarketMindAI - Best AI Tools Directory 2025 | Compare AI Platforms',
+    description: 'Discover, compare, and review the best AI tools and business solutions. Expert insights on AI marketing platforms, SaaS tools comparison, and enterprise AI solutions.',
+    type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'MarketMindAI - Best AI Tools Directory 2025',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'MarketMindAI - Best AI Tools Directory 2025',
+    description: 'Compare AI platforms, marketing tools, and business solutions. Your trusted AI marketplace.',
+    image: '/og-image.png',
+  },
 };
 ---
 
