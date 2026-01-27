@@ -76,21 +76,48 @@ export function logout(): void {
   }
 }
 
-// Server-side auth checks for Astro pages
-export async function requireAuth(request?: Request): Promise<User | null> {
-  // This is a placeholder for server-side auth check
-  // In practice, this should verify the token server-side
-  return null;
+// Client-side auth checks for protecting pages
+export function requireAuth(): void {
+  if (typeof window !== 'undefined') {
+    const token = getAuthToken();
+    const user = getUserData();
+    
+    if (!token || !user) {
+      window.location.href = '/auth/login';
+    }
+  }
 }
 
-export async function requireAdmin(request?: Request): Promise<User | null> {
-  // This is a placeholder for server-side admin check
-  // In practice, this should verify the token and role server-side
-  return null;
+export function requireAdmin(): void {
+  if (typeof window !== 'undefined') {
+    const token = getAuthToken();
+    const user = getUserData();
+    
+    if (!token || !user) {
+      window.location.href = '/auth/login';
+      return;
+    }
+    
+    if (user.role !== 'admin' && user.role !== 'superadmin') {
+      alert('Access denied. Admin privileges required.');
+      window.location.href = '/';
+    }
+  }
 }
 
-export async function requireSuperAdmin(request?: Request): Promise<User | null> {
-  // This is a placeholder for server-side superadmin check
-  // In practice, this should verify the token and role server-side
-  return null;
+export function requireSuperAdmin(): void {
+  if (typeof window !== 'undefined') {
+    const token = getAuthToken();
+    const user = getUserData();
+    
+    if (!token || !user) {
+      window.location.href = '/auth/login';
+      return;
+    }
+    
+    if (user.role !== 'superadmin') {
+      alert('Access denied. Super Admin privileges required.');
+      window.location.href = '/';
+    }
+  }
 }
