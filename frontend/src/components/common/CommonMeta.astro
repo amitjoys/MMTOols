@@ -3,17 +3,38 @@ import { getAsset } from '~/utils/permalinks';
 ---
 
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
-<!-- Resource Hints for Performance -->
+<!-- Performance: Resource Hints -->
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
 <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+<link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+<link rel="preconnect" href="https://cdn.pixabay.com" crossorigin />
 
 <!-- Sitemap -->
 <link rel="sitemap" href={getAsset('/sitemap-index.xml')} />
 
 <!-- Additional SEO Meta Tags -->
 <meta name="format-detection" content="telephone=no" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="MarketMindAI" />
+
+<!-- Theme Colors -->
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1a202c" media="(prefers-color-scheme: dark)" />
+
+<!-- Performance: Prefetch DNS for external resources -->
+<link rel="dns-prefetch" href="https://www.google-analytics.com" />
+
+<!-- Security Headers -->
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
+<!-- Geo Targeting (Optional - update if targeting specific regions) -->
+<meta name="geo.region" content="US" />
+<meta name="geo.placename" content="United States" />
+
+<!-- Content Language -->
+<meta http-equiv="content-language" content="en-US" />
