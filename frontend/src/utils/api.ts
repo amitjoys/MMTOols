@@ -386,7 +386,7 @@ export const freeToolsApi = {
   },
 };
 
-// Super Admin Free Tools Management
+  // Super Admin Free Tools Management
 superAdminApi.freeTools = {
   getAll: (params?: { skip?: number; limit?: number; search?: string }) => {
     const queryParams = new URLSearchParams();
@@ -409,6 +409,21 @@ superAdminApi.freeTools = {
     apiFetch<any>(`/api/superadmin/free-tools/${toolId}`, { method: 'PUT', body: JSON.stringify(data) }),
   
   delete: (toolId: string) => apiFetch<any>(`/api/superadmin/free-tools/${toolId}`, { method: 'DELETE' }),
+};
+
+// Bulk Upload APIs
+superAdminApi.bulkUpload = {
+  uploadTools: (file: File) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    return apiFetch<any>('/api/superadmin/tools/bulk-upload', {
+      method: 'POST',
+      body: formData,
+      headers: {}, // Let browser set Content-Type for FormData
+    });
+  },
+  
+  getCSVTemplate: () => apiFetch<any>('/api/superadmin/tools/csv-template'),
 };
 
 // AI Blog Generation API
