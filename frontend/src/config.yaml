@@ -6,21 +6,23 @@ site:
 
   googleSiteVerificationId: false
 
-# Default SEO metadata
+# Default SEO metadata - Optimized with high-value keywords
 metadata:
   title:
-    default: MarketMindAI - Discover & Compare AI Tools & Business Solutions
+    default: MarketMindAI - Best AI Tools Directory 2025 | Compare AI Platforms & Business Solutions
     template: '%s | MarketMindAI'
-  description: "MarketMindAI is your ultimate directory for discovering, comparing, and reviewing AI tools and business solutions. Find the perfect tools for your business needs with expert insights and user reviews."
+  description: "Discover the best AI platforms 2025. Compare AI marketing platforms, SaaS tools, and business solutions. Expert reviews, pricing comparison, and AI marketplace for productivity tools. Find top AI tools for your business today."
+  keywords: "best AI platforms 2025, AI tools comparison, AI marketing platforms, AI tools directory, AI marketplace, SaaS tools comparison, AI business solutions, AI workflow platforms, top AI tools, AI productivity tools, compare AI platforms, AI tools for business, enterprise AI solutions, AI SaaS tools, AI platform features"
   robots:
     index: true
     follow: true
   openGraph:
     site_name: MarketMindAI
     images:
-      - url: '~/assets/images/default.png'
+      - url: '~/assets/favicons/og-image.png'
         width: 1200
-        height: 628
+        height: 630
+        alt: 'MarketMindAI - Best AI Tools Directory and Comparison Platform 2025'
     type: website
   twitter:
     handle: '@marketmindai'
