@@ -12,6 +12,7 @@ import SiteVerification from '~/components/common/SiteVerification.astro';
 import Analytics from '~/components/common/Analytics.astro';
 import BasicScripts from '~/components/common/BasicScripts.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
+import PerformanceOptimization from '~/components/PerformanceOptimization.astro';
 
 import type { MetaData as MetaDataType } from '~/types';
 
@@ -28,6 +29,7 @@ const { language, textDirection } = I18N;
   <head>
     <CommonMeta />
     <Favicons />
+    <PerformanceOptimization />
     <CustomStyles />
     <ApplyColorMode />
     <Metadata {...metadata} />
