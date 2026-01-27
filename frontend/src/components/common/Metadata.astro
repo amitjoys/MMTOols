@@ -69,11 +69,23 @@ const seoProps: AstroSeoProps = merge(
 
 <!-- Additional SEO and Performance Meta Tags -->
 <meta name="author" content={SITE?.name} />
+<meta name="publisher" content={SITE?.name} />
 <link rel="canonical" href={canonical} />
 {description && <meta name="description" content={description} />}
+
+<!-- Enhanced Keywords Meta (based on researched keywords) -->
+<meta name="keywords" content="best AI platforms 2025, AI tools comparison, AI marketing platforms, AI tools directory, AI marketplace, SaaS tools comparison, AI business solutions, AI workflow platforms, compare AI platforms, AI productivity tools, enterprise AI solutions" />
+
+<!-- Additional Discovery Meta Tags -->
+<meta name="classification" content="Business, Technology, AI Tools" />
+<meta name="category" content="Technology" />
+<meta name="coverage" content="Worldwide" />
+<meta name="distribution" content="Global" />
+<meta name="rating" content="General" />
+
+<!-- Generator -->
 <meta name="generator" content={Astro.generator} />
 
-<!-- Geo Tags (optional - can be customized based on target audience) -->
-<meta name="geo.region" content="US" />
-<meta name="geo.position" content="0;0" />
-<meta name="ICBM" content="0, 0" />
+<!-- Alternate Languages (Add if you support multiple languages) -->
+<link rel="alternate" hreflang="en" href={canonical} />
+<link rel="alternate" hreflang="x-default" href={canonical} />
