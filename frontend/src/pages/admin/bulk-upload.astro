@@ -1,0 +1,311 @@
+---
+import AdminLayout from '~/layouts/AdminLayout.astro';
+
+const metadata = {
+  title: 'Bulk Upload - Admin',
+};
+---
+
+<AdminLayout metadata={metadata}>
+  <div id="bulk-upload-container" class="space-y-6">
+    <!-- Header -->
+    <div class="flex items-center justify-between">
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Bulk Upload Tools</h2>
+        <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Upload multiple tools at once using CSV file</p>
+      </div>
+      <button
+        id="download-template-btn"
+        class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium flex items-center space-x-2"
+        data-testid="download-template-btn"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        <span>Download CSV Template</span>
+      </button>
+    </div>
+
+    <!-- Instructions -->
+    <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-6">
+      <h3 class="text-lg font-bold text-blue-900 dark:text-blue-200 mb-3">📋 Instructions</h3>
+      <ol class="list-decimal list-inside space-y-2 text-blue-800 dark:text-blue-300">
+        <li>Download the CSV template using the button above</li>
+        <li>Fill in the tool details following the example format</li>
+        <li>Make sure the file is in CSV format (comma-separated values)</li>
+        <li>Upload the completed CSV file using the form below</li>
+        <li>Required fields: name, description</li>
+        <li>Features, pros, and cons should be separated by semicolons (;)</li>
+      </ol>
+    </div>
+
+    <!-- Upload Form -->
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+      <form id="upload-form" class="space-y-6">
+        <!-- File Upload Area -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Upload CSV File *
+          </label>
+          <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 dark:border-gray-600 border-dashed rounded-lg hover:border-blue-500 transition-colors">
+            <div class="space-y-1 text-center">
+              <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <div class="flex text-sm text-gray-600 dark:text-gray-400">
+                <label for="file-upload" class="relative cursor-pointer bg-white dark:bg-gray-800 rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
+                  <span>Upload a file</span>
+                  <input id="file-upload" name="file-upload" type="file" accept=".csv" class="sr-only" required />
+                </label>
+                <p class="pl-1">or drag and drop</p>
+              </div>
+              <p class="text-xs text-gray-500 dark:text-gray-400">CSV file only (max 10MB)</p>
+            </div>
+          </div>
+          <div id="file-info" class="hidden mt-3 p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span id="file-name" class="text-sm text-gray-700 dark:text-gray-300"></span>
+              </div>
+              <button type="button" id="clear-file-btn" class="text-red-600 hover:text-red-800 dark:text-red-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="flex items-center justify-end space-x-4">
+          <a href="/admin/tools" class="px-6 py-2 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600">
+            Cancel
+          </a>
+          <button
+            type="submit"
+            id="upload-btn"
+            class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+            data-testid="upload-btn"
+          >
+            Upload & Process
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Results Section -->
+    <div id="results-section" class="hidden space-y-4">
+      <!-- Success Message -->
+      <div id="success-message" class="hidden bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4">
+        <div class="flex items-start space-x-3">
+          <svg class="w-6 h-6 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div class="flex-1">
+            <h3 class="text-lg font-bold text-green-900 dark:text-green-200 mb-1">Upload Successful!</h3>
+            <p id="success-text" class="text-sm text-green-800 dark:text-green-300"></p>
+            <div id="created-tools-list" class="mt-3 space-y-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Error Message -->
+      <div id="error-message" class="hidden bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
+        <div class="flex items-start space-x-3">
+          <svg class="w-6 h-6 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div class="flex-1">
+            <h3 class="text-lg font-bold text-red-900 dark:text-red-200 mb-1">Upload Failed</h3>
+            <p id="error-text" class="text-sm text-red-800 dark:text-red-300"></p>
+            <div id="error-details-list" class="mt-3 space-y-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Partial Success -->
+      <div id="partial-message" class="hidden bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
+        <div class="flex items-start space-x-3">
+          <svg class="w-6 h-6 text-yellow-600 dark:text-yellow-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <div class="flex-1">
+            <h3 class="text-lg font-bold text-yellow-900 dark:text-yellow-200 mb-1">Partial Success</h3>
+            <p id="partial-text" class="text-sm text-yellow-800 dark:text-yellow-300"></p>
+            <div class="mt-3">
+              <h4 class="text-sm font-semibold text-yellow-900 dark:text-yellow-200 mb-1">Errors:</h4>
+              <div id="partial-errors-list" class="space-y-1 text-sm text-yellow-800 dark:text-yellow-300"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center justify-end space-x-4 pt-4">
+        <button
+          id="upload-another-btn"
+          class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+        >
+          Upload Another File
+        </button>
+        <a
+          href="/admin/tools"
+          class="px-6 py-2 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600"
+        >
+          View Tools
+        </a>
+      </div>
+    </div>
+  </div>
+</AdminLayout>
+
+<script>
+  import { superAdminApi } from '~/utils/api';
+  import { requireSuperAdmin } from '~/utils/auth';
+
+  // Check authentication
+  requireSuperAdmin();
+
+  const fileInput = document.getElementById('file-upload') as HTMLInputElement;
+  const fileInfo = document.getElementById('file-info')!;
+  const fileName = document.getElementById('file-name')!;
+  const clearFileBtn = document.getElementById('clear-file-btn')!;
+  const uploadForm = document.getElementById('upload-form') as HTMLFormElement;
+  const resultsSection = document.getElementById('results-section')!;
+  const uploadBtn = document.getElementById('upload-btn') as HTMLButtonElement;
+
+  // File selection
+  fileInput.addEventListener('change', (e) => {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (file) {
+      fileName.textContent = file.name;
+      fileInfo.classList.remove('hidden');
+    }
+  });
+
+  clearFileBtn.addEventListener('click', () => {
+    fileInput.value = '';
+    fileInfo.classList.add('hidden');
+  });
+
+  // Download template
+  document.getElementById('download-template-btn')!.addEventListener('click', async () => {
+    try {
+      const template = await superAdminApi.bulkUpload.getCSVTemplate();
+      
+      // Create CSV content
+      const headers = template.headers.join(',');
+      const row = template.template[0];
+      const values = template.headers.map((header: string) => {
+        const value = row[header];
+        // Escape values that contain commas or quotes
+        if (typeof value === 'string' && (value.includes(',') || value.includes('"') || value.includes('\n'))) {
+          return `"${value.replace(/"/g, '""')}"`;
+        }
+        return value;
+      }).join(',');
+      
+      const csvContent = `${headers}\n${values}`;
+      
+      // Download file
+      const blob = new Blob([csvContent], { type: 'text/csv' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'tools-bulk-upload-template.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+    } catch (error: any) {
+      console.error('Error downloading template:', error);
+      alert('Failed to download template: ' + (error.message || 'Unknown error'));
+    }
+  });
+
+  // Form submission
+  uploadForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const file = fileInput.files?.[0];
+    if (!file) {
+      alert('Please select a file to upload');
+      return;
+    }
+
+    // Validate file size (10MB max)
+    if (file.size > 10 * 1024 * 1024) {
+      alert('File size exceeds 10MB limit');
+      return;
+    }
+
+    uploadBtn.disabled = true;
+    uploadBtn.textContent = 'Uploading...';
+
+    try {
+      const result = await superAdminApi.bulkUpload.uploadTools(file);
+      
+      // Show results
+      resultsSection.classList.remove('hidden');
+      uploadForm.classList.add('hidden');
+      
+      const hasErrors = result.errors && result.errors.length > 0;
+      const hasSuccesses = result.created_tools && result.created_tools.length > 0;
+
+      if (hasSuccesses && !hasErrors) {
+        // Full success
+        document.getElementById('success-message')!.classList.remove('hidden');
+        document.getElementById('success-text')!.textContent = result.message;
+        
+        const toolsList = document.getElementById('created-tools-list')!;
+        toolsList.innerHTML = result.created_tools
+          .map((tool: string) => `<div class="text-sm text-green-700 dark:text-green-300">✓ ${tool}</div>`)
+          .join('');
+      } else if (hasSuccesses && hasErrors) {
+        // Partial success
+        document.getElementById('partial-message')!.classList.remove('hidden');
+        document.getElementById('partial-text')!.textContent = `${result.created_tools.length} tools created successfully, but ${result.errors.length} errors occurred.`;
+        
+        const errorsList = document.getElementById('partial-errors-list')!;
+        errorsList.innerHTML = result.errors
+          .map((error: string) => `<div class="text-sm">⚠ ${error}</div>`)
+          .join('');
+      } else {
+        // Full failure
+        document.getElementById('error-message')!.classList.remove('hidden');
+        document.getElementById('error-text')!.textContent = 'No tools were created. Please check the errors below:';
+        
+        const errorsList = document.getElementById('error-details-list')!;
+        errorsList.innerHTML = result.errors
+          .map((error: string) => `<div class="text-sm">✗ ${error}</div>`)
+          .join('');
+      }
+    } catch (error: any) {
+      console.error('Upload error:', error);
+      
+      resultsSection.classList.remove('hidden');
+      uploadForm.classList.add('hidden');
+      document.getElementById('error-message')!.classList.remove('hidden');
+      document.getElementById('error-text')!.textContent = error.message || 'Upload failed. Please try again.';
+    } finally {
+      uploadBtn.disabled = false;
+      uploadBtn.textContent = 'Upload & Process';
+    }
+  });
+
+  // Upload another file
+  document.getElementById('upload-another-btn')!.addEventListener('click', () => {
+    uploadForm.classList.remove('hidden');
+    resultsSection.classList.add('hidden');
+    fileInput.value = '';
+    fileInfo.classList.add('hidden');
+    
+    // Hide all result messages
+    document.getElementById('success-message')!.classList.add('hidden');
+    document.getElementById('error-message')!.classList.add('hidden');
+    document.getElementById('partial-message')!.classList.add('hidden');
+  });
+</script>
