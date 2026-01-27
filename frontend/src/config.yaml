@@ -19,7 +19,7 @@ metadata:
   openGraph:
     site_name: MarketMindAI
     images:
-      - url: '~/assets/favicons/og-image.png'
+      - url: '/og-image.png'
         width: 1200
         height: 630
         alt: 'MarketMindAI - Best AI Tools Directory and Comparison Platform 2025'
