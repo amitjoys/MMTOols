@@ -2111,18 +2111,35 @@ async def trigger_seo_update(
     db: Session = Depends(get_db)
 ):
     """Manually trigger SEO page regeneration and sitemap update"""
+    import logging
+    logger = logging.getLogger(__name__)
+    
     try:
         from scheduler import regenerate_seo_pages, generate_sitemap
         
         logger.info(f"Manual SEO update triggered by {current_superadmin.email}")
         
-        # Regenerate static pages
-        page_result = regenerate_seo_pages()
+        # Initialize results
+        page_result = {'tools': 0, 'blogs': 0}
+        sitemap_result = False
+        errors = []
         
-        # Generate sitemap
-        sitemap_result = generate_sitemap()
+        # Try to regenerate static pages (non-critical)
+        try:
+            page_result = regenerate_seo_pages()
+        except Exception as e:
+            logger.warning(f"Page regeneration skipped: {str(e)}")
+            errors.append(f"Page regeneration: {str(e)}")
         
-        return {
+        # Generate sitemap (critical)
+        try:
+            sitemap_result = generate_sitemap()
+        except Exception as e:
+            logger.error(f"Sitemap generation failed: {str(e)}")
+            errors.append(f"Sitemap generation: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"Sitemap generation failed: {str(e)}")
+        
+        response = {
             "message": "SEO update completed successfully",
             "pages_regenerated": {
                 "tools": page_result.get('tools', 0),
@@ -2133,6 +2150,13 @@ async def trigger_seo_update(
             "timestamp": datetime.now().isoformat()
         }
         
+        if errors:
+            response["warnings"] = errors
+        
+        return response
+        
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Manual SEO update failed: {e}")
         raise HTTPException(status_code=500, detail=f"SEO update failed: {str(e)}")
